@@ -38,9 +38,9 @@ debian                              latest              04fbdaf87a6a        39 h
 ## Running Docker containers
 Using the `latest` debian image, we're going to take a look at how to use `docker run` to run containers. To start, try the following
 ```
-$ docker run debian echo "hello from debian"
+$ docker run debian echo "hello from docker"
 ```
-You should now see `hello from debian` printed to the console! So what happened is Docker spun up a debian container, ran the command `echo "hello from debian"` and exited. 
+You should now see `hello from docker` printed to the console! So what happened is Docker spun up a debian container, ran the command `echo "hello from docker"` and exited. 
 
 By using the `-it` flag, we are attached to an interactive tty within the container and can run more commands
 ```
@@ -74,30 +74,22 @@ $ docker run --help
 ## Docker process status
 The `docker ps` command will show you all the containers that are currently running. Try running
 ```
-$ docker ps
-```
-Since no containers are running you should see a blank line
-```
-CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
-```
-If we include the `-a` flag, this will show us all the containers we just ran. Run
-```
 $ docker ps -a
 ```
-and that will output a list of all the containers we just ran
+it will output a list of all the containers we just ran
 ```
 CONTAINER ID        IMAGE               COMMAND                  CREATED              STATUS                          PORTS               NAMES
 0bbcb390f713        debian              "bash"                   58 seconds ago       Exited (0) 12 seconds ago                           goofy_galois
-2f34c2adc5a2        debian              "echo 'hello from de…"   About a minute ago   Exited (0) About a minute ago                       hardcore_rubin
+2f34c2adc5a2        debian              "echo 'hello from do…"   About a minute ago   Exited (0) About a minute ago                       hardcore_rubin
 ```
 Notice the `STATUS` column shows that these containers have been exited. These abanded containers will use up disk space, so we want to delete containers when we are done with them.
 
 ## Removing Containers and Images
-The `docker rm` command is used to remove containers. We can remove a specific container by specifying its container ID or name, e.g. `docker rm hardcore_rubin`. Or to remove all containers we can run
+The `docker rm` command is used to remove containers. We can remove a specific container by specifying its container ID or name, e.g. `docker rm hardcore_rubin`. Or to remove all stopped containers we can run
 ```
 $ docker container prune
 ```
-An older equivalent command to this that you may come across is `docker rm $(docker ps -aq)`. These commands will only remove stopped containers. The command `docker start/stop $container-id` is used to start/stop a container.
+An older equivalent command to this that you may come across is `docker rm $(docker ps -aq)`.
 
 Similarly, you can remove an image. Let's remove the `debian:buster` image
 ```
