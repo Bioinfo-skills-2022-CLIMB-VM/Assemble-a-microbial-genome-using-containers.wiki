@@ -60,7 +60,7 @@ You can also create new files within the container
 ```
 $ touch myfile.txt
 ```
-But for any new files to persist once the container is removed, you will have to use volumes (more on this later) or the `docker cp` command
+But for any new files to persist once the container is removed, you will have to use volumes (more on this later).
 
 To exit the container run
 ```
@@ -97,7 +97,7 @@ The `docker rm` command is used to remove containers. We can remove a specific c
 ```
 $ docker container prune
 ```
-An older equivalnet command to this that you may come across is `docker rm $(docker ps -aq)`. These commands will only remove stopped containers. The command `docker start/stop $container-id` is used to start/stop a container and the command `docker exec` can be used to run commands in a running container.
+An older equivalent command to this that you may come across is `docker rm $(docker ps -aq)`. These commands will only remove stopped containers. The command `docker start/stop $container-id` is used to start/stop a container.
 
 Similarly, you can remove an image. Let's remove the `debian:buster` image
 ```
