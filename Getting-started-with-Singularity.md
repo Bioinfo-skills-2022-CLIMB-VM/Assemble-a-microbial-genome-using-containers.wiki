@@ -43,7 +43,7 @@ $ singularity exec lolcow_latest.sif cowsay moo
 ## Singularity Shell
 You can start a shell in your container, using the `singularity shell` command, like so
 ```
-singularity shell lolcow_latest.sif
+$ singularity shell lolcow_latest.sif
 ```
 Try running
 ```
