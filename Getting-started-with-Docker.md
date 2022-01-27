@@ -14,6 +14,7 @@ NAME                                               DESCRIPTION                  
 ubuntu                                             Ubuntu is a Debian-based Linux operating sys…   13592               [OK]                
 debian                                             Debian is a Linux distribution that's compos…   4156                [OK]                
 ```
+
 We want to pull the official debian image. Let's pull the `latest` debian image
 ```
 $ docker pull debian
@@ -95,3 +96,13 @@ Similarly, you can remove an image. Let's remove the `debian:buster` image
 ```
 $ docker rmi debian:buster
 ```
+
+You can also tell Docker to remove the container after it's finished running using the `--rm` flag. Try
+```
+$ docker run --rm debian echo "hello from docker"
+```
+and run
+```
+$ docker ps -a
+```
+You will see that Docker ran the container, then deleted it.
