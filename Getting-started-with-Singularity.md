@@ -1,1 +1,46 @@
-Getting started with Singularity
+In this section we're going to go through some of the basics of interacting with Docker containers.
+
+## Pulling images with Singularity
+Singularity can pull images from many registries, first let's look at pulling an image from the sylabs container registry
+```
+$ singularity pull library://sylabsed/examples/lolcow
+```
+If you run `ls`, you will see that the image `lolcow_latest.sif` has been downloaded. Singularity images take the form of a .sif file.
+
+Singularity can pull images from Docker Hub. Let's see what happens when we pull the debian image from Docker Hub.
+```
+$ singularity pull docker://debian
+```
+You will see that Singularity converts the debian Docker image into a .sif Singularity image file.
+
+## Running Singularity containers
+Let's try running the lolcow Singularity container. The command `singularity run` invokes the runscript of a container, try
+```
+$ singularity run lolcow_latest.sif
+```
+you will see something like the following (quotes will vary!)
+```
+ ________________
+< Chess tonight. >
+ ----------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+```
+
+To run a custom command in a Singularity container, we have to use the command `singularity exec`. Try the following
+```
+$ singularity exec lolcow_latest.sif cowsay moo
+```
+
+## Singularity Shell
+You can start a shell in your container, using the `singularity shell` command, like so
+```
+singularity shell lolcow_latest.sif
+```
+
+## References
+[1] https://sylabs.io/guides/3.0/user-guide/quick_start.html <br/>
+[2] https://epcced.github.io/2021-07-29_Singularity_Online/aio/index.html
