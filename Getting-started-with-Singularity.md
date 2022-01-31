@@ -1,4 +1,4 @@
-In this section we're going to go through some of the basics of interacting with Singularity containers.
+In this section we're going to go through some of the basics of interacting with Singularity containers. As there are two of you working on the same VM, first I suggest you make your own directory to work in `mkdir myDirectoryName`
 
 ## Pulling images with Singularity
 Singularity can pull images from many registries, first let's look at pulling an image from the sylabs container registry
