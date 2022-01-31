@@ -15,7 +15,7 @@ ubuntu                                             Ubuntu is a Debian-based Linu
 debian                                             Debian is a Linux distribution that's compos…   4156                [OK]                
 ```
 
-We want to pull the official debian image. Let's pull the `latest` debian image
+We want to pull the official debian image. Let's pull the `latest` debian image. Note that for this workshop, two of you are sharing the VM under one user account, so only one of you needs to pull each image.
 ```
 $ docker pull debian
 ``` 
@@ -90,7 +90,7 @@ The `docker rm` command is used to remove containers. We can remove a specific c
 ```
 $ docker container prune
 ```
-An older equivalent command to this that you may come across is `docker rm $(docker ps -aq)`.
+An older equivalent command to this that you may come across is `docker rm $(docker ps -aq)`
 
 Similarly, you can remove an image. Let's remove the `debian:buster` image
 ```
