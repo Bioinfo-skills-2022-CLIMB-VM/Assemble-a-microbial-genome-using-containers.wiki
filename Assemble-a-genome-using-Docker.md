@@ -22,6 +22,6 @@ $ docker run -it quay.io/staphb/shovill shovill --help
 ```
 Next we're going to use Shovill to assemble our reads, to do this we're going to mount a volume so Docker has access to reads and so we can save the output from Shovill to our host machine. To do this, navigate to the directory containing your reads and run the following
 ```
-$ docker run -it -v $PWD:/data quay.io/staphb/shovill shovill --kmers 31,51 --outdir data --R1 SRR9971345_1.fastq.gz --R2 SRR9971345_2.fastq.gz
+$ docker run -it -v $PWD:/data quay.io/staphb/shovill shovill --kmers 31 --outdir data --R1 SRR9971345_1.fastq.gz --R2 SRR9971345_2.fastq.gz
 ```
 So with this command we are mounting the directory `$PWD` (our current directory) to the directory `/data` within our container. To ensure the output results from Shovill are saved to our host machine, we then specify the output directory for Shovill to be `data`. This will ensure when the container exits, the output results will persist at `$PWD/data`.
