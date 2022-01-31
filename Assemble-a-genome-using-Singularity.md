@@ -22,6 +22,6 @@ $ singularity exec shovill_latest.sif shovill --help
 ```
 Next we're going to use Shovill to assemble our reads, as Singularity binds the $HOME directory for us, assuming shovill.sif and your reads are in the same directory we just need to run
 ```
-$ singularity exec shovill_latest.sif shovill -k 31,51,71 --outdir data2 --R1 SRR9971345_1.fastq.gz --R2 SRR9971345_2.fastq.gz
+$ singularity exec shovill_latest.sif shovill --kmers 31 --outdir data2 --R1 SRR9971345_1.fastq.gz --R2 SRR9971345_2.fastq.gz
 ```
 when the container finishes running we can find the output of Shovill in the directory `data2` on our host machine.
