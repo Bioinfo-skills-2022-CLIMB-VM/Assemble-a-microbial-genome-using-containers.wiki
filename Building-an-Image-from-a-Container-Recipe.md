@@ -1,6 +1,10 @@
 In this section we're going to use the Dockerfile in the top level of this repository to build a Docker image for trim_galore. We'll then build a spython Singularity container and use this to translate the Dockerfile to a Singularity recipe. Finally we will build a Singularity image from the Singularity recipe.
 
 ## Building a Docker Image
+First let's grab the Dockerfile
+```
+$ wget -O Dockerfile.trim_galore https://raw.githubusercontent.com/Bioinfo-skills-2022-CLIMB-VM/Assemble-a-microbial-genome-using-containers/main/Dockerfile.trim_galore
+```
 To build the Docker image from the trim_galore Dockerfile
 ```
 $ docker build -t trim_galore -f Dockerfile.trim_galore .
