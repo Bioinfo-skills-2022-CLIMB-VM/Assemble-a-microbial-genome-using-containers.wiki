@@ -20,7 +20,7 @@ You'll see a list confirming that all of Shovill's dependencies have been instal
 ```
 $ singularity exec shovill_latest.sif shovill --help
 ```
-Next we're going to use Shovill to assemble our reads, as Singularity binds the $HOME directory for us, assuming shovill.sif and your reads are in the same directory we just need to run
+Next we're going to use Shovill to assemble our reads, as Singularity binds the $HOME directory for us, assuming shovill_latest.sif and your reads are in the same directory we just need to run
 ```
 $ singularity exec shovill_latest.sif shovill --kmers 31 --outdir shovill-out2 --R1 SRR9971345_1.fastq.gz --R2 SRR9971345_2.fastq.gz
 ```
