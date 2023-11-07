@@ -68,5 +68,5 @@ If you now run `ls`, you will see that the file `myfile.txt` has persisted.
 So what's happening here? Singularity binds some of the directories from the host machine to the container, including the $HOME directory. This is why `myfile.txt` exists even after you have exited the container. For more information on how Singularity binds directories from the host system, take a look at [[2]](https://epcced.github.io/2021-07-29_Singularity_Online/aio/index.html)
 
 ## References
-[1] https://sylabs.io/guides/3.0/user-guide/quick_start.html <br/>
+[1] https://docs.sylabs.io/guides/latest/user-guide/quick_start.html <br/>
 [2] https://epcced.github.io/2021-07-29_Singularity_Online/aio/index.html
