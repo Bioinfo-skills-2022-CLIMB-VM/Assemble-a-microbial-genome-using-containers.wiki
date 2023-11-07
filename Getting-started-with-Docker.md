@@ -10,30 +10,30 @@ $ docker search debian
 ```
 You should see a list of available debian images outputted, with the following top 2 entries
 ```
-NAME                                               DESCRIPTION                                     STARS               OFFICIAL            AUTOMATED
-ubuntu                                             Ubuntu is a Debian-based Linux operating sys…   13592               [OK]                
-debian                                             Debian is a Linux distribution that's compos…   4156                [OK]                
+NAME                                  DESCRIPTION                                     STARS     OFFICIAL   AUTOMATED
+ubuntu                                Ubuntu is a Debian-based Linux operating sys…   16559     [OK]       
+debian                                Debian is a Linux distribution that's compos…   4829      [OK]       
 ```
 
 We want to pull the official debian image. Let's pull the `latest` debian image. Note that for this workshop, two of you are sharing the VM under one user account, so only one of you needs to pull each image.
 ```
 $ docker pull debian
 ``` 
-At the time of writing, the `latest` tag pulls an image for debian bullseye. Equivalent commands to the above would be `docker pull debian:latest` or `docker pull debian:bullseye`.
+At the time of writing, the `latest` tag pulls an image for debian bookworm. Equivalent commands to the above would be `docker pull debian:latest` or `docker pull debian:bookworm`.
 
 Let's also try pulling an older version of debian
 ```
-$ docker pull debian:buster
+$ docker pull debian:bullseye
 ```
 To see a list of downloaded images on your machine, run the following
 ```
 $ docker images
 ```
-You should see the `debian:latest` and `debian:buster` image listed
+You should see the `debian:latest` and `debian:bullseye` image listed
 ```
-REPOSITORY                          TAG                 IMAGE ID            CREATED             SIZE
-debian                              buster              f66b71803fa0        39 hours ago        114MB
-debian                              latest              04fbdaf87a6a        39 hours ago        124MB
+REPOSITORY    TAG        IMAGE ID       CREATED        SIZE
+debian        bullseye   7dc90053c747   6 days ago     124MB
+debian        latest     fd7391105260   6 days ago     117MB
 ```
 
 ## Running Docker containers
@@ -79,22 +79,22 @@ $ docker ps -a
 ```
 it will output a list of all the containers we just ran
 ```
-CONTAINER ID        IMAGE               COMMAND                  CREATED              STATUS                          PORTS               NAMES
-0bbcb390f713        debian              "bash"                   58 seconds ago       Exited (0) 12 seconds ago                           goofy_galois
-2f34c2adc5a2        debian              "echo 'hello from do…"   About a minute ago   Exited (0) About a minute ago                       hardcore_rubin
+CONTAINER ID   IMAGE     COMMAND                  CREATED              STATUS                          PORTS     NAMES
+d2d51cdd83d1   debian    "bash"                   About a minute ago   Exited (0) 29 seconds ago                 amazing_leakey
+8c14fe0dfbcf   debian    "echo 'hello from do…"   About a minute ago   Exited (0) About a minute ago             agitated_napier
 ```
 Notice the `STATUS` column shows that these containers have been exited. These abanded containers will use up disk space, so we want to delete containers when we are done with them.
 
 ## Removing Containers and Images
-The `docker rm` command is used to remove containers. We can remove a specific container by specifying its container ID or name, e.g. `docker rm hardcore_rubin`. Or to remove all stopped containers we can run
+The `docker rm` command is used to remove containers. We can remove a specific container by specifying its container ID or name, e.g. `docker rm agitated_napier`. Or to remove all stopped containers we can run
 ```
 $ docker container prune
 ```
 An older equivalent command to this that you may come across is `docker rm $(docker ps -aq)`
 
-Similarly, you can remove an image. Let's remove the `debian:buster` image
+Similarly, you can remove an image. Let's remove the `debian:bullseye` image
 ```
-$ docker rmi debian:buster
+$ docker rmi debian:bullseye
 ```
 
 You can also tell Docker to remove the container after it's finished running using the `--rm` flag. Try
