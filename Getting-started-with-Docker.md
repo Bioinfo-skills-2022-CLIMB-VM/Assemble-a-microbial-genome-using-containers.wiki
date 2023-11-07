@@ -15,11 +15,11 @@ ubuntu                                Ubuntu is a Debian-based Linux operating s
 debian                                Debian is a Linux distribution that's compos…   4829      [OK]       
 ```
 
-We want to pull the official debian image. Let's pull the `latest` debian image. Note that for this workshop, two of you are sharing the VM under one user account, so only one of you needs to pull each image.
+We want to pull the official debian image. Let's pull the `latest` debian image
 ```
 $ docker pull debian
 ``` 
-At the time of writing, the `latest` tag pulls an image for debian bookworm. Equivalent commands to the above would be `docker pull debian:latest` or `docker pull debian:bookworm`.
+At the time of writing, the `latest` tag pulls an image for debian bookworm. Equivalent commands to the above would be `docker pull debian:latest` or `docker pull debian:bookworm`. Note that there are two of you sharing a VM, so the first person who pulls the image will see it download and the second person will see a message confirming the image has already been downloaded and is up to date.
 
 Let's also try pulling an older version of debian
 ```
