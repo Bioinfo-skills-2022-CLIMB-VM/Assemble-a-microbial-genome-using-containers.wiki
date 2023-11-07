@@ -83,7 +83,7 @@ CONTAINER ID   IMAGE     COMMAND                  CREATED              STATUS   
 d2d51cdd83d1   debian    "bash"                   About a minute ago   Exited (0) 29 seconds ago                 amazing_leakey
 8c14fe0dfbcf   debian    "echo 'hello from do…"   About a minute ago   Exited (0) About a minute ago             agitated_napier
 ```
-Notice the `STATUS` column shows that these containers have been exited. These abanded containers will use up disk space, so we want to delete containers when we are done with them.
+Notice the `STATUS` column shows that these containers have been exited. These abandoned containers will use up disk space, so we want to delete containers when we are done with them.
 
 ## Removing Containers and Images
 The `docker rm` command is used to remove containers. We can remove a specific container by specifying its container ID or name, e.g. `docker rm agitated_napier`. Or to remove all stopped containers we can run
