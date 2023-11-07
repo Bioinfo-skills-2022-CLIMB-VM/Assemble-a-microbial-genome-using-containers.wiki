@@ -11,11 +11,11 @@ Singularity can pull images from Docker Hub. Let's see what happens when we pull
 ```
 $ singularity pull docker://debian
 ```
-You will see that Singularity converts the debian Docker image into a .sif Singularity image file.
+If you run `ls`, you will see that Singularity converts the debian Docker image into a .sif Singularity image file.
 
 We can also pull images by their tag. Try running
 ```
-$ singularity pull docker://debian:buster
+$ singularity pull docker://debian:bullseye
 ```
 
 ## Running Singularity containers
